@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ROCKIETA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom right, purple, indigo);
+      color: white;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      color: black;
+      padding: 20px;
+      border-radius: 20px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 15px;
+      margin-top: 10px;
+      width: 100%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .primary { background: indigo; color: white; }
+    .secondary { background: purple; color: white; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>ROCKIETA 🚀</h1>
+  <p>"Small hustles daily, big results tomorrow."</p>
+
+  <div id="welcome" class="card">
+    <button class="primary" onclick="showLogin()">Get Started</button>
+  </div>
+
+  <div id="login" class="card hidden">
+    <h3>Create Account</h3>
+    <input type="text" id="name" placeholder="Enter your name" style="padding:10px;width:90%;border-radius:10px;"><br><br>
+    <button class="primary" onclick="enterApp()">Continue</button>
+  </div>
+
+  <div id="dashboard" class="card hidden">
+    <h3 id="welcomeUser"></h3>
+    <p><strong>Wallet Points:</strong> <span id="points">500</span> RP</p>
+    <button class="primary" onclick="showHustles()">Daily Hustles</button>
+    <button class="secondary" onclick="showReferral()">Referral</button>
+    <button class="primary" onclick="showForum()">Community Forum</button>
+  </div>
+
+  <div id="hustles" class="card hidden">
+    <h3>₦5k Daily Hustles</h3>
+    <p>• Freelancing small graphic jobs</p>
+    <p>• Reselling digital products</p>
+    <p>• Campus mini logistics service</p>
+    <p>• Social media page management</p>
+    <button onclick="backDashboard()">Back</button>
+  </div>
+
+  <div id="referral" class="card hidden">
+    <h3>Referral Code: ROCKIE2026</h3>
+    <p>Total Referrals: <span id="refCount">2</span></p>
+    <button onclick="earnReferral()">Simulate Referral (+100 RP)</button>
+    <button onclick="backDashboard()">Back</button>
+  </div>
+
+  <div id="forum" class="card hidden">
+    <h3>Community Forum</h3>
+    <p>User1: I made ₦5k flipping sneakers 🔥</p>
+    <p>User2: Graphic design gigs are paying well!</p>
+    <button onclick="backDashboard()">Back</button>
+  </div>
+
+</div>
+
+<script>
+  let points = 500;
+  let referrals = 2;
+
+  function showLogin() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+  }
+
+  function enterApp() {
+    let name = document.getElementById("name").value;
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("welcomeUser").innerText = "Welcome, " + name + " 👋";
+  }
+
+  function showHustles() {
+    hideAll();
+    document.getElementById("hustles").classList.remove("hidden");
+  }
+
+  function showReferral() {
+    hideAll();
+    document.getElementById("referral").classList.remove("hidden");
+  }
+
+  function showForum() {
+    hideAll();
+    document.getElementById("forum").classList.remove("hidden");
+  }
+
+  function backDashboard() {
+    hideAll();
+    document.getElementById("dashboard").classList.remove("hidden");
+  }
+
+  function earnReferral() {
+    points += 100;
+    referrals += 1;
+    document.getElementById("points").innerText = points;
+    document.getElementById("refCount").innerText = referrals;
+  }
+
+  function hideAll() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("hustles").classList.add("hidden");
+    document.getElementById("referral").classList.add("hidden");
+    document.getElementById("forum").classList.add("hidden");
+  }
+</script>
+
+</body>
+</html>
